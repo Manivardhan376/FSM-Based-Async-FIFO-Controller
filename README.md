@@ -29,20 +29,6 @@ then the cycle repeats. Writing and reading never happen at the same time.
    Every word is captured in `rx_data` and compared with the expected 0,1,2,3 sequence.
 4. The EMPTY flag crosses to clkA (`empty_a`). `write_fsm` leaves `WAIT_EMPTY` and the cycle repeats.
 
-## Results (10 us simulation)
-
-| | Case 1: 100 / 100 MHz | Case 2: 100 / 75 MHz | Case 3: 75 / 100 MHz |
-|---|---|---|---|
-| Words written / read | 506 / 448 | 437 / 384 | 425 / 384 |
-| Complete write+read rounds | 7 | 6 | 6 |
-| First FULL (waveform) | ~745 ns | ~745 ns | ~953 ns |
-| First EMPTY (waveform) | ~1407 ns | ~1636 ns | ~1617 ns |
-| Time of one round | 1330 ns | 1560 ns | 1560 ns |
-| Writes while FULL | 0 | 0 | 0 |
-| Reads while EMPTY | 0 | 0 | 0 |
-| Reading and writing together | 0 | 0 | 0 |
-| Wrong data | 0 | 0 | 0 |
-
 ## Observations
 
 * **Every phase moves exactly 64 words**, so FULL and EMPTY both appear once per round in all three cases
